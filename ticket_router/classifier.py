@@ -3,6 +3,7 @@
 from google.adk.agents import Agent
 from google.genai import types
 
+from .config import get_model
 from .schemas import TicketClassification
 
 CLASSIFIER_INSTRUCTION = """You are a customer support ticket classifier.
@@ -22,7 +23,7 @@ Analyze the incoming ticket and classify it accurately according to the schema:
 
 ticket_classifier = Agent(
     name="ticket_classifier",
-    model="gemini-2.5-flash",
+    model=get_model(),
     description="Classifies incoming support tickets into structured routing metadata.",
     instruction=CLASSIFIER_INSTRUCTION,
     generate_content_config=types.GenerateContentConfig(temperature=0.0),

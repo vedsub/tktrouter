@@ -1,7 +1,9 @@
 """Unit tests for ticket_router.specialists."""
 
 from google.adk.agents import Agent
+from google.adk.models.lite_llm import LiteLlm
 
+from ticket_router.config import DEFAULT_MODEL_NAME
 from ticket_router.schemas import Category
 from ticket_router.specialists import (
     SPECIALISTS,
@@ -25,7 +27,7 @@ def test_specialists_mapping() -> None:
 
 
 def test_specialist_configuration() -> None:
-    """Verify each specialist uses gemini-2.5-flash, {classification}, and <120 words guidance."""
+    """Verify each specialist uses LiteLlm OpenAI model, {classification}, and <120 words guidance."""
     expected_names = {
         "billing": "billing_agent",
         "technical": "technical_agent",
@@ -36,7 +38,8 @@ def test_specialist_configuration() -> None:
         agent = SPECIALISTS[key]
         assert isinstance(agent, Agent)
         assert agent.name == expected_name
-        assert agent.model == "gemini-2.5-flash"
+        assert isinstance(agent.model, LiteLlm)
+        assert agent.model.model == DEFAULT_MODEL_NAME
         assert "{classification}" in agent.instruction
         assert "120 words" in agent.instruction
 
@@ -51,6 +54,7 @@ def test_make_specialist_factory() -> None:
     )
     assert isinstance(custom, Agent)
     assert custom.name == "custom_agent"
-    assert custom.model == "gemini-2.5-flash"
+    assert isinstance(custom.model, LiteLlm)
+    assert custom.model.model == DEFAULT_MODEL_NAME
     assert "{classification}" in custom.instruction
     assert "120 words" in custom.instruction

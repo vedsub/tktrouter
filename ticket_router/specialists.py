@@ -2,6 +2,7 @@
 
 from google.adk.agents import Agent
 
+from .config import get_model
 from .schemas import Category
 
 
@@ -21,7 +22,7 @@ def make_specialist(
     )
     return Agent(
         name=name,
-        model="gemini-2.5-flash",
+        model=get_model(),
         description=description,
         instruction=instruction,
         disallow_transfer_to_parent=True,
